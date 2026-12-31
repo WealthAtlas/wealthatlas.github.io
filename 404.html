@@ -3,20 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- The page ground of each scheme, as in src/ui/theme.ts. -->
-    <meta name="theme-color" content="#F3F5F4" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0E1B21" media="(prefers-color-scheme: dark)" />
-    <meta name="description" content="Minimal React PWA" />
+    <meta name="color-scheme" content="light dark" />
     <title>Wealth Atlas</title>
-    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" href="/icons/icon-192x192.png" type="image/png" />
-    <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
-    <script type="module" crossorigin src="/assets/index-BtKKcWXT.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-dG9HYP-d.css">
-  <link rel="manifest" href="/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/registerSW.js"></script></head>
+    <!-- index.html and 404.html are the same file: an old address goes on to the same page under /wealth-atlas/. -->
+    <script>
+      const { pathname, search, hash } = location;
+      // An app's own address gets here only when that app is not published: sending it on would loop.
+      if (!/^\/(wealth-atlas|stock-baskets)(\/|$)/.test(pathname)) {
+        location.replace('/wealth-atlas' + pathname.replace(/^\/(index|404)\.html$/, '/') + search + hash);
+      }
+    </script>
+  </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
+    <p>This page is not here. Go to <a href="/wealth-atlas/">Wealth Atlas</a> or <a href="/stock-baskets/">Stock Baskets</a>.</p>
   </body>
 </html>
